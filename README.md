@@ -2,10 +2,10 @@
 
 本仓库存放 *Renal Failure* 投稿论文的复现脚本、中间结果表与基因集清单。全部分析基于公开 GEO 数据集，未产生新的原始数据。
 
-> **投稿前必做（占位待填）**
-> 1. 本仓库已 push 到 GitHub 公开仓库，复制仓库 URL 填入稿件"数据与代码可获得性"段。
-> 2. 建议在 Zenodo 关联该 GitHub 仓库并归档，获得持久 DOI（https://doi.org/10.5281/zenodo.XXXXXXX），一并填入稿件。
-> 3. 拷入 client R 脚本与权威 bulk 结果 CSV 已完成（2026-12-10，R 4.6.2 重跑，13 个结果 CSV 与存档逐项 maxDelta=0，零漂移）。
+> **投稿前待办**
+> 1. 本仓库已公开于 GitHub，URL 已填入稿件“数据与代码可获得性”段。
+> 2. 建议经 Zenodo 关联本仓库归档，获得持久 DOI 后一并补入稿件。
+> 3. client R 脚本与权威 bulk 结果 CSV 已就位（2026-12-10，R 4.6.2 重跑，13 个结果 CSV 与存档逐项 maxDelta=0，零漂移）。
 
 ## 数据来源（公共领域，NCBI GEO）
 
@@ -15,40 +15,39 @@
 | GSE231569 | 单核转录组（SuperSeries GSE231630 子系列） | 37,352 核，12 类，2 vs 2 |
 | GSE206306 | 空间转录组（同 SuperSeries 子系列） | 9 张切片，9,258 spot |
 
-均可按 GEO 编号在 https://www.ncbi.nlm.nih.gov/geo/ 检索下载。
+均可按 GEO 编号在 https://www.ncbi.nlm.nih.gov/geo/ 检索下载。本仓库不分发原始数据。
 
-## 目录结构
+## 目录结构（与仓库实际内容一致）
 
 ```
-repo_archive/
-├── R/                          # limma 配对模型、camera/fry/roast、置换对照（已就位，2026-12-10 重跑零漂移）
-├── Python/                     # NNLS 去卷积、空间邻域富集、跨层打分、图版绘制、单核流程
+├── R/                          # limma 配对模型、camera/fry/roast、置换对照（零漂移权威脚本）
+├── Python/                     # NNLS 去卷积、空间邻域富集、跨层打分、图版、单核流程（含 README）
 ├── data/gene_sets/
-│   ├── kegg.gmt                # KEGG 基因集（320 集）
-│   ├── go_bp.gmt               # GO-BP 基因集（5,406 集）
-│   ├── set334_up_genes.txt     # 主分析 qn 配对模型上调并集（334 基因，329 可映射）
-│   └── qn_focus_leading_edge_up.txt  # 六重点 top12 上调 leading-edge 基因
-├── results/                    # bulk 权威结果（01b–13）+ 跨层/构成/空间结果表
-│   └── legacy_vm_python/       # 旧 Python qn 口径（非主分析，仅留档，勿引用）
-├── figures/                    # 正文与补充图 PNG 预览（投稿用 TIFF/PDF 见稿件附件）
-└── docs/                       # 复现说明与口径备注
+│   ├── set334_up_genes.txt          # 主分析 qn 配对模型上调并集（334 基因）
+│   └── qn_focus_leading_edge_up.txt # 六重点 top12 上调 leading-edge 基因
+├── results/                     # bulk 权威结果（01–13）+ 跨层/构成/空间结果表
+├── docs/reproduction.md         # 复现说明与口径备注
+└── README.md
 ```
+
+未随仓库内联、但可一键再生的内容：
+- **全基因结果表 `01b_genelevel_full_qn.csv`（22,644 基因）**：由 `R/export_genelevel_full.R` 从 qn 主分析导出再生。
+- **KEGG / GO-BP GMT 基因集**：由 `Python/prefetch_genesets.py` 经 Enrichr（gseapy）下载再生。
+- **正文与补充图 PNG、早期 legacy 中间表**：由对应脚本按 qn 口径重绘/重算；投稿用出版级 TIFF/PDF 随稿件附件提交。
 
 ## 权威结果来源（重要）
 
-主分析 bulk 侧（qn 配对 limma、camera/fry/roast、20 次置换）的权威结果由 client Windows 端 R 4.6.2 + limma 生成，脚本在 `R/`，权威 CSV 已拷入 `results/`：
+主分析 bulk 侧（qn 配对 limma、camera/fry/roast、20 次置换）的权威结果由 client Windows 端 R 4.6.2 + limma 生成，脚本在 `R/`，权威结果表已拷入 `results/`：
 
 - `R/recon_bulk.R`（主分析）、`R/recon_perm.R`（20 次置换）、`R/export_genelevel_full.R`（全基因表导出）
-- `results/01b_genelevel_full_qn.csv`（22,644 基因，logFC/t/P/adj.P.Val，qn 主分析）
 - `results/01_genelevel_baseline.csv`、`02_baseline_camera_focus.csv`、`03_baseline_fry_focus.csv`、`04_baseline_roast_focus.csv`
 - `results/05_camera_by_model_focus.csv`、`06_adjusted_fry_roast_focus.csv`、`07_camera_hits_by_model.csv`
 - `results/08_residual_full_qn.csv`、`09_validity_qn.csv`、`10_focus_effect_qn.csv`
 - `results/11_subset_13vs22.csv`（13 对纯 CaOx / 22 对 CaOx）、`12_m10_seven_genes.csv`（七基因复现）
 - `results/13_permuted_20rep.csv`（20 次置换对照，经验 P）
+- 跨层/构成/空间：`m4_le_score_celltype_group.csv`、`m4_le_focus_delta_celltype.csv`、`n3_composition_diff.csv`、`n3_qn_sensitivity_compare.csv`、`m6_nhood_enrichment.csv`、`m6_radius_sensitivity.csv`、`m6_radius_sensitivity_pivot.csv`
 
 2026-12-10 在 R 4.6.2 重新跑通，13 个结果 CSV 与存档逐项 maxDelta=0（零漂移）。脚本内 `dir`/`outdir` 为原机绝对路径，移植时按 `R/README.md` 改为本机目录。
-
-`results/legacy_vm_python/` 内的 n6_*、m2_selfcontained.csv 为早期 vm Python qn 实现，与 client R limma 模型不同，**不作为论文结果引用**，仅作开发留档。
 
 ## 分析口径（与稿件一致）
 
