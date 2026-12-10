@@ -1,0 +1,25 @@
+celltype,group,BulkLE_top15,BulkLE_focus
+Collecting duct (undiff.),Healthy,0.171,0.144
+Collecting duct (undiff.),Stone,0.19,0.124
+Collecting duct intercalated,Healthy,0.225,0.258
+Collecting duct intercalated,Stone,0.19,0.137
+Collecting duct principal,Healthy,0.166,0.243
+Collecting duct principal,Stone,0.158,0.187
+Endothelium,Healthy,0.21,0.234
+Endothelium,Stone,0.194,0.17
+Fibroblast,Healthy,0.177,0.194
+Fibroblast,Stone,0.162,0.144
+Myeloid,Healthy,0.217,0.311
+Myeloid,Stone,0.188,0.236
+Pericyte,Healthy,0.186,0.177
+Pericyte,Stone,0.158,0.127
+Proximal tubule,Healthy,0.144,0.179
+Proximal tubule,Stone,0.141,0.149
+Smooth muscle,Healthy,0.154,0.132
+Smooth muscle,Stone,0.155,0.118
+T / NK,Healthy,0.209,0.219
+T / NK,Stone,0.161,0.133
+Thick ascending limb,Healthy,0.162,0.146
+Thick ascending limb,Stone,0.143,0.083
+Thin limb,Healthy,0.192,0.165
+Thin limb,Stone,0.203,0.127
