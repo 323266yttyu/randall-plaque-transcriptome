@@ -1,0 +1,4 @@
+"model","KEGG","GO_BP","n_kegg","n_gobp","df_resid"
+"baseline",130,285,320,5406,25
+"full",22,22,320,5406,14
+"parsimonious",5,16,320,5406,19
