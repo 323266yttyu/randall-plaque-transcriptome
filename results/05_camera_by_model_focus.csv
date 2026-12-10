@@ -1,0 +1,19 @@
+"model","Term","camera_P","camera_FDR"
+"baseline","Lysosome",4.16953319742365e-10,1.41858690246308e-09
+"baseline","Proteasome",4.72862300821027e-10,1.41858690246308e-09
+"baseline","Phagosome",8.63412700020051e-09,1.7268254000401e-08
+"baseline","Antigen processing and presentation",0.000173796203980761,0.000260694305971142
+"baseline","Neutrophil extracellular trap formation",0.00782591704345523,0.00782591704345523
+"baseline","Systemic lupus erythematosus",0.003829929194034,0.0045959150328408
+"full","Lysosome",0.339449477605735,0.339449477605735
+"full","Proteasome",0.00677436186565458,0.00812923423878549
+"full","Phagosome",0.000120739505446725,0.000362218516340174
+"full","Antigen processing and presentation",0.000373699811259161,0.000747399622518322
+"full","Neutrophil extracellular trap formation",0.00255311207904313,0.0038296681185647
+"full","Systemic lupus erythematosus",2.5919301410949e-07,1.55515808465694e-06
+"parsimonious","Lysosome",0.369237014323213,0.369237014323213
+"parsimonious","Proteasome",8.9157574705322e-05,0.000534945448231932
+"parsimonious","Phagosome",0.00216047629429601,0.00432095258859201
+"parsimonious","Antigen processing and presentation",0.0553236793456822,0.0663884152148186
+"parsimonious","Neutrophil extracellular trap formation",0.0277909993528248,0.0416864990292372
+"parsimonious","Systemic lupus erythematosus",0.000563486149996443,0.00169045844998933
