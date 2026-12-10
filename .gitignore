@@ -1,0 +1,14 @@
+# 原始 GEO 大文件不进仓库（按编号从 GEO 下载）
+data/raw/
+*.tar
+*.gz
+*.mtx
+*.h5ad
+*.rds
+
+# 临时与环境
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store
+recon_run/
