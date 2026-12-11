@@ -1,7 +1,7 @@
 ,Lysosome,Proteasome,Phagosome,Antigen processing and presentation,Neutrophil extracellular trap formation,Systemic lupus erythematosus
-Lysosome,1.0,0.0,0.0,0.043478260869565216,0.0,0.0
-Proteasome,0.0,1.0,0.0,0.043478260869565216,0.0,0.0
-Phagosome,0.0,0.0,1.0,0.09090909090909091,0.043478260869565216,0.0
-Antigen processing and presentation,0.043478260869565216,0.043478260869565216,0.09090909090909091,1.0,0.0,0.09090909090909091
-Neutrophil extracellular trap formation,0.0,0.0,0.043478260869565216,0.0,1.0,0.0
-Systemic lupus erythematosus,0.0,0.0,0.0,0.09090909090909091,0.0,1.0
+Lysosome,1.0,0.0,0.0,0.0435,0.0,0.0
+Proteasome,0.0,1.0,0.0,0.0435,0.0,0.0
+Phagosome,0.0,0.0,1.0,0.0909,0.0435,0.0
+Antigen processing and presentation,0.0435,0.0435,0.0909,1.0,0.0,0.0435
+Neutrophil extracellular trap formation,0.0,0.0,0.0435,0.0,1.0,0.0
+Systemic lupus erythematosus,0.0,0.0,0.0,0.0435,0.0,1.0
