@@ -1,0 +1,10 @@
+{
+  "n_markers": 1983,
+  "n_common": 16367,
+  "split_half_mean_sign_agree": 0.8397435897435898,
+  "split_half_min_r": 0.5692790255222193,
+  "split_half_median_r": 0.9352863063314205,
+  "holdout_median_r": 0.2948387434835167,
+  "holdout_min_r": -0.33450540114788324,
+  "holdout_n_genes_total": 720
+}

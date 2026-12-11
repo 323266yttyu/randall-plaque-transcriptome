@@ -1,0 +1,13 @@
+ct,delta,n_up,n_down,wilcoxon_P
+Proximal tubule,-0.015,7,19,0.00729
+Collecting duct principal,0.0404,19,7,0.00938
+Pericyte,-0.008,7,19,0.00938
+T / NK,-0.0187,11,15,0.05585
+Fibroblast,0.0328,18,8,0.05935
+Myeloid,-0.0138,9,17,0.25782
+Collecting duct intercalated,0.0085,14,12,0.26871
+Smooth muscle,-0.0205,13,13,0.34033
+Thick ascending limb,-0.0055,12,14,0.5153
+Collecting duct (undiff.),0.0107,13,11,0.56771
+Endothelium,-0.0037,12,14,0.63485
+Thin limb,-0.0072,10,14,0.8192
