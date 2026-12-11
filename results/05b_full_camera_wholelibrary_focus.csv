@@ -1,0 +1,7 @@
+model,Term,NGenes,Direction,camera_P,camera_FDR_wholelibrary_BH,FDR_scope
+full,Lysosome,125,Up,0.339449477605735,0.656311721503639,BH across all 320 KEGG sets; full = 11-type composition-adjusted model
+full,Proteasome,45,Up,0.00677436186565458,0.0747515792072229,BH across all 320 KEGG sets; full = 11-type composition-adjusted model
+full,Phagosome,146,Up,0.000120739505446725,0.00551952024899313,BH across all 320 KEGG sets; full = 11-type composition-adjusted model
+full,Antigen processing and presentation,71,Up,0.000373699811259161,0.0108712672366301,BH across all 320 KEGG sets; full = 11-type composition-adjusted model
+full,Neutrophil extracellular trap formation,106,Up,0.00255311207904313,0.043548585396954,BH across all 320 KEGG sets; full = 11-type composition-adjusted model
+full,Systemic lupus erythematosus,51,Up,2.5919301410949e-07,2.76472548383456e-05,BH across all 320 KEGG sets; full = 11-type composition-adjusted model
