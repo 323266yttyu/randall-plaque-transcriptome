@@ -15,6 +15,7 @@ BASE = "/home/user/Doubao/chats/606101212221954/stone_sc/v11"
 DATA = os.path.join(BASE, "data"); OUT = os.path.join(BASE, "out")
 os.makedirs(OUT, exist_ok=True)
 
+# ---------- 1. bulk 原始信号 -> gene 平均 ----------
 def parse_soft(path):
     rows, in_t, header = {}, False, None
     with gzip.open(path, "rt", errors="ignore") as f:
@@ -58,21 +59,27 @@ design = pd.read_csv(os.path.join(OUT, "limma_pkg", "design.csv"))
 Xg = Xg[design["sample"].tolist()]
 print("bulk gene matrix:", Xg.shape)
 
+# ---------- 2. sc pseudobulk -> 类型签名 S ----------
 pb = pd.read_csv(os.path.join(BASE, "..", "out", "pseudobulk_cpm_full.csv"), index_col=0)
 pbd = pd.read_csv(os.path.join(BASE, "..", "out", "pseudobulk_design.csv"))
 pbd.index = pbd.iloc[:,0] if "sample" not in pbd.columns else pbd["sample"]
+# 行名 sample|celltype
 pb.index = [i.split("|")[1] if "|" in i else i for i in pb.index]
-S = pb.groupby(level=0).mean(numeric_only=True).T
+# 按 celltype 合并平均（跨 4 例）
+S = pb.groupby(level=0).mean(numeric_only=True).T  # gene x celltype
 print("sc signature:", S.shape)
 
+# ---------- 3. 共同基因 + marker 选择 ----------
 common = Xg.index.intersection(S.index)
 Xc = Xg.loc[common]; Sc = S.loc[common]
+# marker：sc 跨类型方差 top；bulk 表达方差 top
 sc_var = Sc.var(axis=1); bulk_var = Xc.var(axis=1)
 keep = sc_var.index[(sc_var > np.quantile(sc_var, 0.8)) & (bulk_var > np.quantile(bulk_var, 0.5))]
 print("common genes:", len(common), "| marker genes kept:", len(keep))
 
 Xm = Xc.loc[keep]; Sm = Sc.loc[keep]
 
+# ---------- 4. 尺度对齐（基因内 z-score）后 NNLS ----------
 def zscore_rows(df):
     mu = df.mean(axis=1); sd = df.std(axis=1).replace(0, np.nan)
     return df.sub(mu, axis=0).div(sd, axis=0).fillna(0)
@@ -80,6 +87,7 @@ def zscore_rows(df):
 Xz = zscore_rows(Xm)
 Sz = zscore_rows(Sm)
 
+# NNLS 逐样本
 prop = {}
 for s in Xz.columns:
     w, _ = nnls(Sz.values, Xz[s].values)
@@ -89,11 +97,13 @@ for s in Xz.columns:
 prop = pd.DataFrame(prop, index=Sm.columns).T
 prop.to_csv(os.path.join(OUT, "n3_celltype_proportions.csv"), encoding="utf-8")
 
+# ---------- 5. 配对构成差异 ----------
 rows = []
 for ct in Sm.columns:
     n_vals = [prop.loc[Ncol[s], ct] for s in pairs]
     p_vals = [prop.loc[Pcol[s], ct] for s in pairs]
     diff = np.array(p_vals) - np.array(n_vals)
+    # Wilcoxon signed-rank
     from scipy.stats import wilcoxon
     try:
         stat, p = wilcoxon(p_vals, n_vals, zero_method="wilcox", alternative="two-sided")
@@ -109,4 +119,6 @@ comp.to_csv(os.path.join(OUT, "n3_composition_diff.csv"), index=False, encoding=
 
 print("\n=== composition diff (P - N) ===")
 print(comp.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
+
+# 比例合计校验
 print("\nproportion row sums (should ~1):", np.round(prop.sum(axis=1).describe()[["min","max"]].values, 3))

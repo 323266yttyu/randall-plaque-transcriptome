@@ -39,6 +39,7 @@ for r in RADII:
 allres=pd.concat(allres,ignore_index=True)
 allres.to_csv(os.path.join(OUT,"m6_radius_sensitivity.csv"),index=False,encoding="utf-8-sig")
 
+# pivot for manuscript
 piv=allres.pivot(index="slide",columns="radius",values="z")
 piv.to_csv(os.path.join(OUT,"m6_radius_sensitivity_pivot.csv"),encoding="utf-8-sig")
 print("\n=== pivot (z by radius) ===")

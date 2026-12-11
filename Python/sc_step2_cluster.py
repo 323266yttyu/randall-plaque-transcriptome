@@ -25,6 +25,7 @@ sc.pp.scale(adata, max_value=10)
 sc.tl.pca(adata, n_comps=30, svd_solver="arpack")
 
 # Harmony 去批次（4 个样本，性别/年龄差异明显，必须校正）
+# 注意：新版 harmonypy 的 Z_corr 行列方向与 scanpy 包装器不一致，直接调用最稳
 import harmonypy
 ho = harmonypy.run_harmony(adata.obsm["X_pca"], adata.obs, ["sample"], verbose=False)
 Z = ho.Z_corr
@@ -41,6 +42,7 @@ print("聚类数:", adata.obs.leiden.nunique())
 
 adata.write(os.path.join(OUT, "02_clustered.h5ad"))
 
+# ---------- 各簇 top marker，便于人工核对注释 ----------
 sc.tl.rank_genes_groups(adata, "leiden", method="wilcoxon")
 top = sc.get.rank_genes_groups_df(adata, group=None)
 top = top.groupby("group").head(12)

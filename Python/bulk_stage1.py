@@ -19,6 +19,7 @@ DATA = os.path.join(BASE, "data"); OUT = os.path.join(BASE, "out"); FIG = os.pat
 os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 NAVY = "#1f3a5f"; GRAY = "#7a8aa0"
 
+# ---------- 1. parse family.soft platform table: ID -> GENE_SYMBOL ----------
 def parse_soft_probe_gene(path):
     rows = {}
     in_table = False; header = None
@@ -39,6 +40,7 @@ def parse_soft_probe_gene(path):
             ctl = (rec.get("CONTROL_TYPE") or "").strip()
             if not pid or ctl.lower() == "pos":
                 continue
+            # first valid symbol token
             m = re.search(r"([A-Za-z0-9][A-Z0-9\.\-]*)", sym)
             if m:
                 rows[pid] = m.group(1)
@@ -47,12 +49,15 @@ def parse_soft_probe_gene(path):
 probe2gene = parse_soft_probe_gene(os.path.join(DATA, "GPL17077_family.soft.gz"))
 print("soft probe->gene mapped:", len(probe2gene))
 
+# ---------- 2. load normalized signals ----------
 sig = pd.read_csv(os.path.join(DATA, "GSE73680_Normalized_signals.txt.gz"),
                   sep="\t", index_col=0, compression="gzip")
 print("raw signals matrix:", sig.shape)
+# drop control corner probes
 sig = sig[~sig.index.str.contains("Corner", case=False)]
 sig = sig[~sig.index.str.match(r"GE_|Dark|Bright", case=False)]
 
+# ---------- 3. match columns to ST / group ----------
 def col_key(h):
     m = re.search(r"ST(\d+)\s*\(([FM])\)\s*([NPC])", h)
     if m:
@@ -67,6 +72,7 @@ for c in sig.columns:
 mdf = pd.DataFrame(meta, index=["st", "sex", "grp"]).T
 print("matched columns:", len(mdf)); print(mdf.groupby("grp").size())
 
+# pairs: same st with both N and P
 pairs = []
 for st, sub in mdf.groupby("st"):
     g = set(sub["grp"])
@@ -81,13 +87,15 @@ for st in pairs:
     if ncol and pcol:
         Nmat[st] = sig[ncol[0]]; Pmat[st] = sig[pcol[0]]; used.append(st)
 Nmat = pd.DataFrame(Nmat); Pmat = pd.DataFrame(Pmat)
-diff = Pmat - Nmat
+diff = Pmat - Nmat  # probe x pair
 print("usable pairs:", len(used), used)
 
+# ---------- 4. probe -> gene collapse (mean across probes) ----------
 diff["gene"] = [probe2gene.get(p) for p in diff.index]
 diff_g = diff.dropna(subset=["gene"]).groupby("gene").mean(numeric_only=True)
 print("genes after collapse:", diff_g.shape)
 
+# ---------- 5. per-gene paired t-test on P-N differences ----------
 tstat, pval = [], []
 for g, row in diff_g.iterrows():
     d = row.values.astype(float)
@@ -99,6 +107,7 @@ res = res.sort_values("t", ascending=False).reset_index(drop=True)
 res.to_csv(os.path.join(OUT, "bulk_paired_gene_stats.csv"), index=False)
 res[["gene", "t", "p", "fdr"]].to_csv(os.path.join(OUT, "bulk_ranked_t.csv"), index=False)
 
+# ---------- 6. M1 diagnostics ----------
 p = res["p"].dropna().values
 nom = int((p < 0.05).sum()); exp = len(p) * 0.05
 print(f"\n[M1] genes={len(p)} nominal P<0.05={nom} expected(5%)={exp:.0f} ratio={nom/exp:.2f}")
@@ -106,9 +115,11 @@ print(f"[M1] min FDR={res['fdr'].min():.4f} FDR<0.05={(res['fdr']<0.05).sum()}")
 t = res["t"].dropna().values
 print(f"[M1] t mean={t.mean():.3f} sd={t.std():.3f} |t|>1.96={(np.abs(t)>1.96).sum()}")
 
+# QQ
 order = np.sort(p); exp_q = (np.arange(1, len(order)+1))/len(order)
 pd.DataFrame({"obs_p": order, "exp_q": exp_q}).to_csv(os.path.join(OUT, "m1_qq.csv"), index=False)
 
+# M1 figure: P histogram | QQ | t distribution vs N(0,1)
 fig, axes = plt.subplots(1, 3, figsize=(13, 4.2))
 axes[0].hist(p, bins=40, color=NAVY, alpha=0.85, edgecolor="white")
 axes[0].axhline(exp/40, color=GRAY, ls="--", lw=1.2, label=f"uniform expectation={exp:.0f}/bin*")

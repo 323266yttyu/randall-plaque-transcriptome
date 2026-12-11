@@ -5,9 +5,7 @@ Input : results/m2_leadingedge_jaccard_focus6.csv  (6 x 6, computed from the
         manuscript definition: within-set genes ranked by bulk t, top-12 leading edge)
 Output: figures/FigS2_leadingedge_jaccard.png / .pdf
 
-Note: the diagonal is set to 1.0 in the CSV and masked to white here.
-Highest off-diagonal value is APC-SLE = 0.091 (shared HLA-DRA, HLA-DRB5);
-Phagosome-APC is also 0.091; Lys-APC, Prot-APC and Phago-NET are 0.043 each.
+Note: the diagonal is set to 1.0 and masked to white, as in earlier versions.
 """
 import os
 import numpy as np
@@ -16,9 +14,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = os.environ.get("RANDALL_BASE", ".")
-CSV = os.path.join(BASE, "results/m2_leadingedge_jaccard_focus6.csv")
-OUT = os.path.join(BASE, "figures/FigS2_leadingedge_jaccard.png")
+CSV = "results/m2_leadingedge_jaccard_focus6.csv"
+OUT = "figures/FigS2_leadingedge_jaccard.png"
 
 df = pd.read_csv(CSV, index_col=0)
 m = df.values.astype(float)
@@ -29,15 +26,30 @@ labels = [c.replace("Systemic lupus erythematosus", "SLE")
 
 fig, ax = plt.subplots(figsize=(7.4, 6.2), dpi=300)
 masked = np.ma.masked_where(np.eye(len(m), dtype=bool), m)
+# union size: 22 when two genes are shared, 23 when one is shared (12 + 12 - k)
+# Jaccard = k / (2*12 - k): recover the integer pair from the coefficient.
+uni = np.zeros_like(m, dtype=int)
+sh = np.zeros_like(m, dtype=int)
+for i in range(len(m)):
+    for j in range(len(m)):
+        v = m[i, j]
+        if i != j and v > 0:
+            best = min(range(1, 13), key=lambda k: abs(v - k / (24 - k)))
+            sh[i, j] = best
+            uni[i, j] = 24 - best
 im = ax.imshow(masked, cmap="Blues", vmin=0, vmax=0.10)
 for i in range(len(m)):
     for j in range(len(m)):
         if i == j:
-            ax.text(j, i, "-", ha="center", va="center", color="0.55", fontsize=10)
+            ax.text(j, i, "—", ha="center", va="center", color="0.55", fontsize=10)
         else:
             v = m[i, j]
-            ax.text(j, i, f"{v:.3f}", ha="center", va="center", fontsize=9,
-                    color="white" if v > 0.055 else "0.15")
+            if v <= 0:
+                ax.text(j, i, "0", ha="center", va="center", fontsize=9, color="0.55")
+            else:
+                ax.text(j, i, f"{v:.3f}\n({sh[i, j]}/{uni[i, j]})", ha="center", va="center",
+                        fontsize=8, linespacing=1.25,
+                        color="white" if v > 0.055 else "0.15")
 ax.set_xticks(range(len(labels))); ax.set_xticklabels(labels, rotation=40, ha="right", fontsize=9)
 ax.set_yticks(range(len(labels))); ax.set_yticklabels(labels, fontsize=9)
 ax.set_xticks(np.arange(-.5, len(m), 1), minor=True)
@@ -52,4 +64,5 @@ fig.tight_layout()
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 fig.savefig(OUT, bbox_inches="tight")
 fig.savefig(OUT.replace(".png", ".pdf"), bbox_inches="tight")
-print("wrote", OUT, "| max off-diagonal =", round(float(np.max(masked)), 3))
+print("wrote", OUT)
+print("max off-diagonal =", np.max(masked))

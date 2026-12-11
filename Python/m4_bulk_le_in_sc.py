@@ -8,6 +8,7 @@ V11="/home/user/Doubao/chats/606101212221954/stone_sc/v11"
 SC="/home/user/Doubao/chats/606101212221954/stone_sc/out"
 OUT=os.path.join(V11,"out"); FIG=os.path.join(V11,"fig")
 
+# ---- bulk leading-edge sets ----
 k=pd.read_csv(os.path.join(OUT,"m2_gsea_kegg.csv"))
 def le_genes(term):
     row=k[k.Term==term].iloc[0]
@@ -20,6 +21,7 @@ focus=["Lysosome","Proteasome","Phagosome","Antigen processing and presentation"
 le_focus=set().union(*[le_genes(t) for t in focus if t in set(k.Term)])
 print("top15 LE union genes:",len(le_top),"| focus LE union:",len(le_focus))
 
+# ---- load sc ----
 a=sc.read_h5ad(os.path.join(SC,"04_scored.h5ad"))
 avail=set(a.raw.var_names)
 sets={"BulkLE_top15":[g for g in le_top if g in avail],
@@ -28,6 +30,7 @@ print("mapped to sc:",{k_:len(v) for k_,v in sets.items()})
 for name,genes in sets.items():
     sc.tl.score_genes(a,genes,score_name="MS_"+name,use_raw=True,random_state=0)
 
+# ---- celltype x group mean ----
 cols=["MS_BulkLE_top15","MS_BulkLE_focus"]
 ct=a.obs.groupby(["celltype","group"],observed=True)[cols].mean().round(3)
 ct.columns=[c[3:] for c in ct.columns]
@@ -35,10 +38,14 @@ ct.to_csv(os.path.join(OUT,"m4_le_score_celltype_group.csv"),encoding="utf-8-sig
 print("\n=== celltype x group ===")
 print(ct.to_string())
 
+# ---- sample-level (avoid pseudoreplication; n=2 per group, confounded w/ batch per M8) ----
 sm=a.obs.groupby(["celltype","group","sample"],observed=True)[cols].mean().round(3)
 sm.columns=[c[3:] for c in sm.columns]
 sm.to_csv(os.path.join(OUT,"m4_le_score_sample_level.csv"),encoding="utf-8-sig")
+print("\n=== sample-level ===")
+print(sm.to_string())
 
+# ---- delta Stone-Healthy per celltype ----
 d=ct.reset_index().pivot(index="celltype",columns="group",values="BulkLE_focus")
 if {"Stone","Healthy"}.issubset(d.columns):
     d["Stone_minus_Healthy"]=(d.Stone-d.Healthy).round(3)
@@ -46,6 +53,7 @@ if {"Stone","Healthy"}.issubset(d.columns):
     print(d.sort_values("Stone_minus_Healthy").to_string())
     d.to_csv(os.path.join(OUT,"m4_le_focus_delta_celltype.csv"),encoding="utf-8-sig")
 
+# ---- bar figure: focus LE delta per celltype (white bg navy) ----
 if {"Stone","Healthy"}.issubset(d.columns):
     dd=d.dropna(subset=["Stone_minus_Healthy"]).sort_values("Stone_minus_Healthy")
     fig,ax=plt.subplots(figsize=(7,5))

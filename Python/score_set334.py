@@ -21,9 +21,11 @@ print("missing sample:", missing[:20])
 
 sc.tl.score_genes(adata, present, score_name="SET334", use_raw=True, random_state=0)
 
+# 样本级均值: celltype x group x sample
 smp = adata.obs.groupby(["celltype", "group", "sample"], observed=True)["SET334"].mean().reset_index()
 smp.to_csv(os.path.join(OUT, "set334_score_sample_level.csv"), index=False, encoding="utf-8-sig")
 
+# celltype x group 均值(样本均值再平均, 与旧口径一致: 先样本级均值)
 piv = smp.groupby(["celltype", "group"])["SET334"].mean().unstack()
 piv.columns = [c for c in piv.columns]
 piv["Stone_minus_Healthy"] = piv["Stone"] - piv["Healthy"]
@@ -31,6 +33,7 @@ piv = piv.sort_values("Stone_minus_Healthy")
 print("\n=== celltype x group 样本级均值 (Stone-Healthy 排序) ===")
 print(piv.round(4).to_string())
 
+# 逐样本明细
 print("\n=== 逐样本明细 ===")
 print(smp.pivot_table(index="celltype", columns=["group", "sample"], values="SET334").round(4).to_string())
 
