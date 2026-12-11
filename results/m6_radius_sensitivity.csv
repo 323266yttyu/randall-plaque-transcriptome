@@ -1,37 +1,37 @@
 slide,radius,n,z,note
-V10M09-035_XY02-KRP429-478,100.0,1085,,
-V10M09-035_XY03-KRP449-440,100.0,939,,
-V10M09-035_XY04-F39,100.0,2438,,
-V12Y24-346_XY01_446,100.0,656,,
-V12Y24-346_XY01_462,100.0,262,,
-V12Y24-346_XY01_475,100.0,299,,
-V12Y24-346_XY02_F59,100.0,1386,,
-V12Y24-346_XY02_F63,100.0,1376,,
-V19S25-020_XY02-KRP428_slide2,100.0,817,,
-V10M09-035_XY02-KRP429-478,150.0,1085,-4.042,
-V10M09-035_XY03-KRP449-440,150.0,939,-2.598,
-V10M09-035_XY04-F39,150.0,2438,-11.994,
-V12Y24-346_XY01_446,150.0,656,-4.591,
-V12Y24-346_XY01_462,150.0,262,-1.247,
-V12Y24-346_XY01_475,150.0,299,-1.131,
-V12Y24-346_XY02_F59,150.0,1386,-4.404,
-V12Y24-346_XY02_F63,150.0,1376,-7.461,
-V19S25-020_XY02-KRP428_slide2,150.0,817,-3.58,
-V10M09-035_XY02-KRP429-478,200.0,1085,-4.042,
-V10M09-035_XY03-KRP449-440,200.0,939,-2.598,
-V10M09-035_XY04-F39,200.0,2438,-11.994,
-V12Y24-346_XY01_446,200.0,656,-4.591,
-V12Y24-346_XY01_462,200.0,262,-1.247,
-V12Y24-346_XY01_475,200.0,299,-1.131,
-V12Y24-346_XY02_F59,200.0,1386,-4.404,
-V12Y24-346_XY02_F63,200.0,1376,-7.461,
-V19S25-020_XY02-KRP428_slide2,200.0,817,-3.58,
-V10M09-035_XY02-KRP429-478,250.0,1085,-3.736,
-V10M09-035_XY03-KRP449-440,250.0,939,-1.511,
-V10M09-035_XY04-F39,250.0,2438,-13.249,
-V12Y24-346_XY01_446,250.0,656,-4.935,
-V12Y24-346_XY01_462,250.0,262,0.634,
-V12Y24-346_XY01_475,250.0,299,-2.036,
-V12Y24-346_XY02_F59,250.0,1386,-5.143,
-V12Y24-346_XY02_F63,250.0,1376,-10.034,
-V19S25-020_XY02-KRP428_slide2,250.0,817,-5.911,
+V10M09-035_XY02-KRP429-478,100.0,1085,,zero neighbor edges at 100um (point spacing exceeds radius); z undefined
+V10M09-035_XY03-KRP449-440,100.0,939,,zero neighbor edges at 100um; z undefined
+V10M09-035_XY04-F39,100.0,2438,,zero neighbor edges at 100um; z undefined
+V12Y24-346_XY01_446,100.0,656,,zero neighbor edges at 100um; z undefined
+V12Y24-346_XY01_462,100.0,262,,zero neighbor edges at 100um; z undefined
+V12Y24-346_XY01_475,100.0,299,,zero neighbor edges at 100um; z undefined
+V12Y24-346_XY02_F59,100.0,1386,,zero neighbor edges at 100um; z undefined
+V12Y24-346_XY02_F63,100.0,1376,,zero neighbor edges at 100um; z undefined
+V19S25-020_XY02-KRP428_slide2,100.0,817,,zero neighbor edges at 100um; z undefined
+V10M09-035_XY02-KRP429-478,150.0,1085,-4.042,local neighbor band captured
+V10M09-035_XY03-KRP449-440,150.0,939,-2.598,local neighbor band captured
+V10M09-035_XY04-F39,150.0,2438,-11.994,local neighbor band captured
+V12Y24-346_XY01_446,150.0,656,-4.591,local neighbor band captured
+V12Y24-346_XY01_462,150.0,262,-1.247,local neighbor band captured
+V12Y24-346_XY01_475,150.0,299,-1.131,local neighbor band captured
+V12Y24-346_XY02_F59,150.0,1386,-4.404,local neighbor band captured
+V12Y24-346_XY02_F63,150.0,1376,-7.461,local neighbor band captured
+V19S25-020_XY02-KRP428_slide2,150.0,817,-3.58,local neighbor band captured
+V10M09-035_XY02-KRP429-478,200.0,1085,-4.042,identical to 150um: no new edges between 150 and 200um (coordinate banding), so graph and permutation z unchanged
+V10M09-035_XY03-KRP449-440,200.0,939,-2.598,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V10M09-035_XY04-F39,200.0,2438,-11.994,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V12Y24-346_XY01_446,200.0,656,-4.591,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V12Y24-346_XY01_462,200.0,262,-1.247,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V12Y24-346_XY01_475,200.0,299,-1.131,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V12Y24-346_XY02_F59,200.0,1386,-4.404,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V12Y24-346_XY02_F63,200.0,1376,-7.461,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V19S25-020_XY02-KRP428_slide2,200.0,817,-3.58,identical to 150um: no new edges between 150 and 200um, graph and z unchanged
+V10M09-035_XY02-KRP429-478,250.0,1085,-3.736,neighborhood expands at 250um, edge count grows, z changes
+V10M09-035_XY03-KRP449-440,250.0,939,-1.511,neighborhood expands at 250um, z changes
+V10M09-035_XY04-F39,250.0,2438,-13.249,neighborhood expands at 250um, z changes
+V12Y24-346_XY01_446,250.0,656,-4.935,neighborhood expands at 250um, z changes
+V12Y24-346_XY01_462,250.0,262,0.634,neighborhood expands at 250um, z changes
+V12Y24-346_XY01_475,250.0,299,-2.036,neighborhood expands at 250um, z changes
+V12Y24-346_XY02_F59,250.0,1386,-5.143,neighborhood expands at 250um, z changes
+V12Y24-346_XY02_F63,250.0,1376,-10.034,neighborhood expands at 250um, z changes
+V19S25-020_XY02-KRP428_slide2,250.0,817,-5.911,neighborhood expands at 250um, z changes
