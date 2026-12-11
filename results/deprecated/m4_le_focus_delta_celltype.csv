@@ -1,0 +1,13 @@
+﻿celltype,Healthy,Stone,Stone_minus_Healthy
+Collecting duct (undiff.),0.144,0.124,-0.02
+Collecting duct intercalated,0.258,0.137,-0.121
+Collecting duct principal,0.243,0.187,-0.056
+Endothelium,0.234,0.17,-0.064
+Fibroblast,0.194,0.144,-0.05
+Myeloid,0.311,0.236,-0.075
+Pericyte,0.177,0.127,-0.05
+Proximal tubule,0.179,0.149,-0.03
+Smooth muscle,0.132,0.118,-0.014
+T / NK,0.219,0.133,-0.086
+Thick ascending limb,0.146,0.083,-0.063
+Thin limb,0.165,0.127,-0.038
