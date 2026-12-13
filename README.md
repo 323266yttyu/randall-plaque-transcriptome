@@ -7,6 +7,7 @@
 > 2. 建议经 Zenodo 关联本仓库归档，获得持久 DOI 后一并补入稿件。
 > 3. client R 脚本与权威 bulk 结果 CSV 已就位（2026-12-10，R 4.6.2 重跑，13 个结果 CSV 与存档逐项 maxDelta=0，零漂移）。
 > 4. 图版已于 2026-12-11 补齐（`figures/`，12 个面板 PNG）；`results/bulk_ranked_t.csv` 与 Fig 3B/3C 源数据表同步入库。
+> 5. 图 1A PCA 已于 2026-12-13 按权威 design.csv（52 样本 = Normal 26 / Plaque 26）与主分析 qn 矩阵（22,644 基因）重绘，PC1=31.0%、PC2=10.3%，生成脚本 `Python/redraw_fig1_v2.py`。
 
 ## 数据来源（公共领域，NCBI GEO）
 
@@ -41,7 +42,7 @@
 
 | 文件 | 面板 | 生成脚本 |
 |---|---|---|
-| `Fig1A_PCA.png` | 图 1A：26 对 PCA（qn） | `Python/make_figs_bc.py` |
+| `Fig1A_PCA.png` | 图 1A：26 对 PCA（qn，PC1 31.0% / PC2 10.3%） | `Python/redraw_fig1_v2.py` |
 | `Fig2A_camera_kegg.png` | 图 2A：KEGG 全集 camera 竞争性检验 | `R/run_camera_kegg.R` → `R/plot_fig2A.R` |
 | `Fig2B_selfcontained.png` | 图 2B：六重点 camera vs 自包含 fry/roast | `Python/make_figs_bc.py` |
 | `FigS1_pvalue_diagnostics.png` | 图 S1：P 值诊断 | `Python/make_figs_bc.py` |
@@ -54,7 +55,7 @@
 | `Fig4B_moran.png` | 图 4B：9 张切片髓系评分 Moran's I（200 次置换） | `Python/redraw_fig4AB_v2.py` |
 | `Fig4C_nhood_z.png` | 图 4C：高髓系 vs 高主细胞邻域富集 z 值 | `R/plot_fig4C.R`（源表 `results/m6_nhood_enrichment.csv`） |
 
-出图脚本的当前版本：`Python/redraw_fig4AB_v2.py`、`R/run_camera_kegg.R`、`R/plot_fig2A.R`、`R/plot_fig4C.R`、`Python/m2_plot_focus6_heatmap.py`。仓库中另存的 `Python/redraw_fig4ab.py`、`R/fig2a_camera_kegg.R`、`R/fig2a_plot_camera_kegg.R`、`R/fig4c_nhood_z.R` 为早期版本，仅作留档，不代表当前图版。
+出图脚本的当前版本：`Python/redraw_fig1_v2.py`、`Python/redraw_fig4AB_v2.py`、`R/run_camera_kegg.R`、`R/plot_fig2A.R`、`R/plot_fig4C.R`、`Python/m2_plot_focus6_heatmap.py`。仓库中另存的 `Python/redraw_fig4ab.py`、`R/fig2a_camera_kegg.R`、`R/fig2a_plot_camera_kegg.R`、`R/fig4c_nhood_z.R` 为早期版本，仅作留档，不代表当前图版。
 
 ## 权威结果来源（重要）
 
