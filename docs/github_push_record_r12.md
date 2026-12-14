@@ -15,6 +15,12 @@
   4. docs/review_r12_glm_confirm_clean.txt
   5. docs/cover_letter_draft.md
 
+## Commit 2
+
+- SHA：def8db40516613efad1dd990be6ad0f9b7bc5a84
+- message：r12: github push record
+- 文件：docs/github_push_record_r12.md
+
 ## 留本地未推（MCP 文本通道限制）
 
 - delivery_final/Randall_manuscript_EN_final_20261213_r12.docx（定稿候选 docx）
