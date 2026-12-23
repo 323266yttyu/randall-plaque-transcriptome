@@ -1,0 +1,7 @@
+plot_order,program,figure_label,n_genes,mean_diff_z,p_gt_n,p_lt_n,n_pairs
+1,Lysosome,Lysosome,125,0.225634,18,8,26
+2,Proteasome,Proteasome,45,0.280526,18,8,26
+3,Phagosome,Phagosome,146,0.184764,17,9,26
+4,Antigen processing and presentation,Antigen presentation,71,0.119659,20,6,26
+5,Neutrophil extracellular trap formation,NETs formation,106,0.097382,16,10,26
+6,Systemic lupus erythematosus,SLE,51,0.106391,16,10,26
